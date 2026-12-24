@@ -30,8 +30,10 @@ export function walk(route) {
     on(w, c, line, y); on(w, c, edge(k) - DEEP / 2, y); on(w, c + s * APEX / 2, edge(k) - DEEP / 2, y); const f = c + s * (APEX / 2 + STEPS * TREAD); on(w, f, edge(k) - DEEP / 2, y - DROP); on(w, f + s * 0.3, edge(k) - DEEP / 2, y - DROP); on(w, f + s * 0.3, edge(k + 1) + 0.5, y - DROP); at = [w]; });
   return pts.filter((p, i) => !i || Math.hypot(...p.map((v, j) => v - pts[i - 1][j])) > 1e-6);
 }
+/** Every route there is when only the top storey is dry. */
+export function all() { const out = []; for (let w = 0; w < 3; w++) for (let i = 0; i < pairs(0); i++) for (const s of [-1, 1]) out.push([[w, i, s]]); return out; }
 export const AGE = 13.8e9 * 365.25 * 86400;
 /** What a number of routes means at one a second, in words. */
 export function compare(n) { const s = Number(n), f = (v) => v >= 100 ? Math.round(v).toLocaleString('en') : v >= 10 ? String(Math.round(v)) : String(Math.round(v * 10) / 10), one = (v, w) => `${f(v)} ${w}${f(v) === '1' ? '' : 's'}`; if (n === 1n) return 'The water is at the top. You are already there.'; if (s >= AGE) return `Try one every second and you would need ${f(s / AGE)} times the age of the universe.`; const y = s / (365.25 * 86400); if (y >= 1e9) return `One every second would take ${`${f(y / 1e9)} billion years`}.`; if (y >= 1e6) return `One every second would take ${f(y / 1e6)} million years.`; if (y >= 1) return `One every second would take ${one(y, 'year')}.`; if (s >= 86400) return `One every second would take ${one(s / 86400, 'day')}.`; if (s >= 3600) return `One every second would take ${one(s / 3600, 'hour')}.`; if (s >= 60) return `One every second would take ${one(s / 60, 'minute')}.`; return `One every second would take ${one(s, 'second')}.`; }
-/** Where the light comes from. hour 7 to 17; the sun goes from the left, over the viewer's shoulder, to the right. */
-export function sun(hour) { const t = (hour - 6) / 12 * Math.PI, high = 0.22 + 1.02 * Math.sin(t), a = Math.cos(t); const v = [-a * 1.05, Math.sin(high) / Math.cos(Math.min(1.3, high)), 0.62], l = Math.hypot(...v); return v.map((x) => x / l); }
+/** Where the light comes from. hour 7 to 17; you look north, so the sun rises on your right, passes behind you and sets on your left. A simple arc, not worked out for a date or a place. */
+export function sun(hour) { const t = (hour - 6) / 12 * Math.PI, high = 0.22 + 1.02 * Math.sin(t), a = Math.cos(t); const v = [a * 1.05, Math.sin(high) / Math.cos(Math.min(1.3, high)), 0.62], l = Math.hypot(...v); return v.map((x) => x / l); }

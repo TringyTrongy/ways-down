@@ -5,14 +5,14 @@
 <link rel="icon" href="media/icon.svg"><link rel="preload" href="fonts/rozha.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css"></head>
 <body><main>
 <section class="top">
-<header><h1>Ways Down</h1><p class="count"><output id="number">81,329,213,300,067,532,800</output> <span id="unit">ways to walk down to the water</span></p><p id="means" role="status">Try one every second and you would need 187 times the age of the universe.</p></header>
+<header><h1>Ways Down</h1><p class="count"><b id="number">81,329,213,300,067,532,800</b> <span id="unit">ways to walk down to the water</span></p><p id="means">Try one every second and you would need 187 times the age of the universe.</p><p id="heard" class="sr" role="status"></p></header>
 <div class="pit"><canvas id="well" role="img" aria-label="A stepwell"></canvas><p id="fail" hidden>This browser could not draw the well in 3D. The number is still right.</p></div>
 <div class="keys">
 <div class="row"><button type="button" class="main" id="one">Send someone down</button><button type="button" id="many">Send 20</button></div>
 <label for="wet"><span>Water <b id="wetv">at the bottom</b></span><input id="wet" type="range" min="0" max="13" value="0"></label>
-<label for="hour"><span>Time of day <b id="hourv">10:00 am</b></span><input id="hour" type="range" min="7" max="17" step="0.05" value="10"></label>
-<label for="turn"><span>Walk round the rim</span><input id="turn" type="range" min="-60" max="60" step="1" value="-24"></label>
-<p id="seen"></p>
+<label for="hour"><span>Time of day <b id="hourv">8:15 am</b></span><input id="hour" type="range" min="7" max="17" step="0.25" value="8.25"></label>
+<label for="turn"><span>Walk round the rim</span><input id="turn" type="range" min="-60" max="60" step="1" value="29"></label>
+<p id="seen" role="status"></p>
 </div>
 </section>
 <article>
@@ -20,12 +20,12 @@
 <p>The well has 13 storeys. Three of its walls are covered in stairs, and every stair is a pair: from the little landing at the top you can go left or right.</p>
 <p>On the top storey each wall has 13 pairs. That is 39 pairs and 78 flights to choose from. One storey down there are 12 pairs on each wall, so 72 flights. At the bottom there is one pair on each wall, and 6 flights.</p>
 <p>You never have to climb back up, and the ledges let you walk round to any stair. So the choices multiply: 78 × 72 × 66, and so on down to 6. Thirteen small decisions give you 81,329,213,300,067,532,800 different walks. The well has only 4,368 steps.</p>
-<p>Now pull the water up. In a good monsoon the lower storeys go under, and the number falls apart. Fill six storeys and one walk a second takes about 77 thousand years. Fill twelve and you can try them all in just over a minute.</p>
+<p>Now pull the water up. In a good monsoon the lower storeys go under, and the number falls apart. Fill six storeys and one walk a second takes about 77 thousand years. Fill twelve and there are 78 left. You can send somebody down every one of them.</p>
 <h2>Is this a real place?</h2>
 <p>No, but it is after a real one. Chand Baori in Abhaneri, Rajasthan, has about 3,500 steps over 13 storeys and goes some 30 metres down. It was probably built between 800 and 900. Three of its sides have double flights of steps, and the fourth is a pillared pavilion.</p>
-<p>Mine is tidier than that. I gave every storey a neat number of stairs, and the number above is for my well, not for Chand Baori. I also turned it round so the sun comes over your shoulder.</p>
+<p>Mine is tidier than that. I gave every storey a neat number of stairs, and the number above is for my well, not for Chand Baori. I also turned it round, so that you look north and the sun comes over your shoulder.</p>
 <p>Wells like these let people reach groundwater in dry country, and gave them a cool place to meet. Under the British Raj many were seen as unhygienic and replaced with pipes and pumps. Some are now being restored, because the water is needed again.</p>
 <p>Read more on Wikipedia about <a href="https://en.wikipedia.org/wiki/Chand_Baori">Chand Baori</a> and <a href="https://en.wikipedia.org/wiki/Stepwell">stepwells</a>.</p>
-<footer><p>The rule: go down one storey at a time, never climb back up, and count two walks as different if any flight of stairs is different. Taking the long way round a ledge does not count. The age of the universe is taken as 13.8 billion years. <a href="https://github.com/TringyTrongy/ways-down">Code and tests on GitHub</a>.</p></footer>
+<footer><p>The rule: go down one storey at a time, never climb back up, and count two walks as different if any flight of stairs is different. Taking the long way round a ledge does not count. The age of the universe is taken as 13.8 billion years. The sun rises on your right and sets on your left, as it does when you face north in India, but its path is a simple arc and not worked out for a date or a place. <a href="https://github.com/TringyTrongy/ways-down">Code and tests on GitHub</a>.</p></footer>
 </article>
 </main><noscript>The well needs JavaScript. The number does not.</noscript><script type="module" src="src/app.js"></script></body></html>
